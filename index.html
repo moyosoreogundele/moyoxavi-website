@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>moyo</title>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(150, 0, 0, 0.4)), url('https://via.placeholder.com/1920x1080');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 20px 50px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-weight: bold; font-size: 24px; color: #ff4d4d; }
+.logo span { color: #fff; }
+
+.nav-links { list-style: none; display: flex; }
+.nav-links li { margin-left: 20px; }
+.nav-links a { text-decoration: none; color: #ccc; font-size: 13px; transition: 0.3s; }
+.nav-links a:hover, .active { color: #ff4d4d; }
+
+.hero-content {
+    margin-top: 15vh;
+}
+
+.hero-content h1 { font-size: 48px; letter-spacing: 5px; }
+.sub-headline { color: #ff4d4d; margin-bottom: 20px; }
+.description { max-width: 600px; margin: 0 auto 30px; color: #ddd; font-size: 14px; line-height: 1.6; }
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-outline:hover { background: #fff; color: #000; }
+
+.social-icons { margin-top: 30px; font-size: 20px; }
+.social-icons i { margin: 0 10px; cursor: pointer; opacity: 0.7; }
+.social-icons i:hover { opacity: 1; color: #ff4d4d; }
+
+/* Portfolio Section */
+.portfolio {
+    background: linear-gradient(to bottom, #ff5e3a, #ff2a68);
+    padding: 80px 10%;
+    text-align: center;
+    transform: skewY(-2deg); /* Creating that slanted divider effect */
+}
+
+.portfolio > * { transform: skewY(2deg); } /* Correcting children slant */
+
+.portfolio h2 { font-size: 32px; }
+.sub-text { margin-bottom: 30px; opacity: 0.8; }
+
+.portfolio-filters { margin-bottom: 40px; }
+.portfolio-filters a { color: #fff; text-decoration: none; margin: 0 15px; font-size: 12px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.item img { width: 100%; border-radius: 4px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+.btn-load {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 8px 20px;
+    cursor: pointer;
+}
+
+/* Footer Section */
+.footer {
+    background: #0d0d0d;
+    padding: 100px 10% 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.footer-image { flex: 1; min-width: 300px; }
+.footer-image img { width: 100%; }
+
+.footer-info { flex: 1; padding-left: 50px; min-width: 300px; }
+.footer-info h3 { color: #ff4d4d; margin: 20px 0; font-size: 18px; }
+.footer-info p { font-size: 14px; color: #999; line-height: 1.8; }
+
+.contact-list { list-style: none; margin-top: 15px; color: #999; }
+.contact-list li { margin-bottom: 10px; font-size: 14px; }
+.contact-list i { color: #ff4d4d; margin-right: 10px; }
+
+.copyright {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    font-size: 12px;
+    color: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-container { flex-direction: column; }
+    .footer-info { padding-left: 0; }
+    .nav-links { display: none; } /* Simplified for mobile */
+}
+/* Update Fonts */
+h1, h2, h3, .logo { font-family: 'Montserrat', sans-serif; }
+p, a, li { font-family: 'Open Sans', sans-serif; }
+
+/* Navigation Transition */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.4s ease;
+}
+
+/* Portfolio Hover Effect (The "Creative" Touch) */
+.item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.item img {
+    transition: transform 0.5s ease;
+}
+
+.item:hover img {
+    transform: scale(1.1); /* Slight zoom on hover */
+    filter: brightness(70%);
+}
+
+/* Add a plus icon or text on hover */
+.item::after {
+    content: 'VIEW PROJECT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.item:hover::after {
+    opacity: 1;
+}
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">MOYOS<span>tech</span></div>
+            <ul class="nav-links">
+                <li><a href="#">HOME</a></li>
+                <li><a href="#" class="active">PORTFOLIO</a></li>
+                <li><a href="#">PRICING</a></li>
+                <li><a href="#">SERVICES</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="#">CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h1>JUST ANOTHER CREATIVE</h1>
+            <p class="sub-headline">WE LOVE DESIGN</p>
+            <p class="description">we help in developing creative websites in minutes</p>
+            <button class="btn-outline">STAY IN TOUCH</button>
+            <div class="social-icons">
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-google-plus-g"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="portfolio">
+        <h2>ORIGINAL PORTFOLIO</h2>
+        <p class="sub-text">PREVIEW OUR WORKS</p>
+        
+        <div class="portfolio-filters">
+            <a href="#">HOME</a>
+            <a href="#">PORTFOLIO</a>
+            <a href="#">PRICING</a>
+            <a href="#">SERVICES</a>
+            <a href="#">ABOUT</a>
+            <a href="#">CONTACT</a>
+        </div>
+
+        <div class="grid">
+            <div class="item"><img src="https:/www.bing.com/images/search?view=detailV2&ccid=kYAHV1BH&id=4AB8664F39E885652E613D0709E9B37345012035&thid=OIP.kYAHV1BHlKEQuT_odPiE5AHaFj&mediaurl=https%3a%2f%2ftemplatesjungle.com%2fwp-content%2fuploads%2fedd%2f2023%2f06%2fwaggy-pet-shop-free-ecommerce-figma-website-design-cover.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.91800757504794a110b93fe874f884e4%3frik%3dNSABRXOz6QkHPQ%26pid%3dImgRaw%26r%3d0&exph=1200&expw=1600&q=imagesof+website&FORM=IRPRST&ck=53CC5ED724DFFBF525D557F768FBE8DC&selectedIndex=0&itb=0/400x400" alt="Work 1"></div>
+            <div class="item"><img src="https://via.placeholder.com/400x400" alt="Work 2"></div>
+            <div class="item"><img src="https://via.placeholder.com/400x400" alt="Work 3"></div>
+            <div class="item"><img src="https://via.placeholder.com/400x400" alt="Work 4"></div>
+            <div class="item"><img src="https://via.placeholder.com/400x400" alt="Work 5"></div>
+            <div class="item"><img src="https://via.placeholder.com/400x400" alt="Work 6"></div>
+        </div>
+
+        <button class="btn-load">LOAD MORE</button>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-image">
+                <img src="https://via.placeholder.com/500x300" alt="Responsive Devices">
+            </div>
+            <div class="footer-info">
+                <h3>ABOUT US</h3>
+                <p>we hep in developing creative website in minutes</p>
+                <h3>MORE INFO</h3>
+                <ul class="contact-list">
+                    <li><i class="fas fa-home"></i>13,gbadamosi gaji street</li>
+                    <li><i class="fas fa-envelope"></i>ogundelemoyo64@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> (+234)-8111-5514-61</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            COPYRIGHT © 2026  MOYOS TECH. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+</body>
+</html>
